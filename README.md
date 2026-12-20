@@ -1,22 +1,29 @@
-# Codex Network Helper
+# Codex Toolkit · Network Helper
 
-在使用本地 HTTP 代理时，分两步判断问题出在本机监听还是对外连接。Python 3.9+，仅使用标准库。独立社区工具。
+**本地代理分步诊断** · [English](README.en.md)
+
+独立社区项目 · v1.0.0 · Python 3.10+。在仓库根目录运行以下示例。
 
 ```sh
-python diagnose.py
-python diagnose.py --port 7890
-python diagnose.py --port 7890 --online
+python diagnose.py --port 7890 --proxy http --report result.json
 ```
 
-将 7890 换成客户端的 HTTP 或混合端口。第一条尝试从 Python 可见的代理配置中选择本机端口，第二条手动指定。默认只连 IPv4 回环地址，输出环境变量是否设置，不输出变量内容，不改系统设置。请只测试自己管理的端口。
+Windows 可双击 `check.cmd`。不带参数时尝试读取系统可见的代理配置。手动指定时请换成自己的 HTTP 或 SOCKS5 端口。报告只含协议、检查结果和退出码，拒绝覆盖已有文件。
 
-第三条会通过该代理向 chatgpt.com 发出 HTTPS HEAD 请求。不会发送登录信息。代理和目标站点可观察这次访问。
-
-| 退出码 | 含义与下一步 |
+| 可选命令 | 对外行为 |
 |---|---|
-| 0 | 所选检查完成。默认仅说明 TCP 可连接。在线模式需另看 HTTP 状态码，403 等仍表示访问受限 |
-| 2 | 未识别本地代理或参数无效，手动指定端口 |
-| 3 | 本机连接失败，检查客户端是否启动及端口设置 |
-| 4 | 隧道、证书验证或 HTTP 失败，核对协议及代理日志，勿关闭证书验证 |
+| `python diagnose.py --port 7890 --proxy socks5 --online` | 经代理向 chatgpt.com 发送 HTTPS HEAD |
+| `python diagnose.py --port 7890 --http` | 明文 HTTP HEAD，目标同上 |
+| `python diagnose.py --port 7890 --ws example.org/socket` | 替换为你控制的 WSS 服务，测试 443 端口升级握手 |
 
-不支持仅 SOCKS 或需要认证的代理。此检查不验证应用实际选路、账号登录、WebSocket 或远程配对。
+在线检查需要 PATH 中可信的 curl。只使用无需认证的本机代理。请勿输入凭据、令牌或私人链接。WSS 最多等待约 8 秒。退出码 2 请检查参数，3 请检查监听端口，4 请检查 curl、协议和目标服务。0 表示取得所选检查结果，403 等状态仍表示受限。握手成功不能证明 Codex 登录、远程配对或长连接稳定。
+
+## 测试输出
+
+运行 `python -B test_toolkit.py`。图中为合成样本的测试输出。
+
+![Test run](preview.svg)
+
+[MIT](LICENSE) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
+
+[Network Helper](https://github.com/sntdckbn82-arch/codex-network-helper) · [Workspace](https://github.com/sntdckbn82-arch/codex-workspace) · [Skills](https://github.com/sntdckbn82-arch/codex-skills) · [AGENTS.md](https://github.com/sntdckbn82-arch/awesome-agents-md) · [Backup](https://github.com/sntdckbn82-arch/codex-backup)

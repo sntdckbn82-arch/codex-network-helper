@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.env*
+*.ct
+*.log
+result.json
+.DS_Store

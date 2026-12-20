@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="280" viewBox="0 0 840 280">
+<rect width="840" height="280" rx="18" fill="#101827"/>
+<g font-family="monospace" font-size="19">
+<text x="32" y="45" fill="#64e2c4">01 / CODEX TOOLKIT     NETWORK HELPER</text>
+<text x="32" y="94" fill="#a4b2ca">$ python -B test_toolkit.py</text>
+<text x="32" y="140" fill="#64e2c4">PASS</text><text x="108" y="140" fill="#edf3fa">Local TCP and redacted fields</text>
+<text x="32" y="176" fill="#64e2c4">PASS</text><text x="108" y="176" fill="#edf3fa">HTTP / HTTPS / WSS routing (mock)</text>
+<text x="32" y="212" fill="#64e2c4">PASS</text><text x="108" y="212" fill="#edf3fa">Simulated upstream failure</text>
+<text x="32" y="248" fill="#64e2c4">PASS</text><text x="108" y="248" fill="#edf3fa">Automatic proxy detection (mock)</text>
+</g></svg>
